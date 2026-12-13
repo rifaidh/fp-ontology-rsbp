@@ -1,0 +1,899 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix fd: <http://rsbp.its.ac.id/ontology/food-delivery#> .
+
+<http://rsbp.its.ac.id/ontology/food-delivery> a owl:Ontology;
+  rdfs:label "KB Dinamika Pasar & Logistik Global Food Delivery"@id;
+  rdfs:comment "Skema ontologi food delivery, termasuk kelas, properti, dan individu referensi."@id;
+  owl:versionInfo "1.0" .
+
+fd:Order a owl:Class;
+  rdfs:label "Order"@en, "Pesanan"@id;
+  rdfs:comment "Satu transaksi pesanan food delivery (kolom order_id)."@id;
+  owl:disjointWith fd:Dimension .
+
+fd:Dimension a owl:Class;
+  rdfs:label "Dimension"@en, "Dimensi"@id;
+  rdfs:comment "Kelas induk abstrak untuk semua entitas dimensi."@id .
+
+fd:MetroCity a owl:Class;
+  rdfs:subClassOf fd:Dimension;
+  rdfs:label "MetroCity"@en, "Kota metropolitan"@id;
+  rdfs:comment "12 kota metropolitan (kolom metro_city)."@id .
+
+fd:CuisineCategory a owl:Class;
+  rdfs:subClassOf fd:Dimension;
+  rdfs:label "CuisineCategory"@en, "Kategori kuliner"@id;
+  rdfs:comment "7 kategori kuliner (kolom cuisine_category)."@id .
+
+fd:OrderChannel a owl:Class;
+  rdfs:subClassOf fd:Dimension;
+  rdfs:label "OrderChannel"@en, "Saluran pemesanan"@id;
+  rdfs:comment "3 saluran pemesanan (kolom order_channel)."@id .
+
+fd:WeatherCondition a owl:Class;
+  rdfs:subClassOf fd:Dimension;
+  rdfs:label "WeatherCondition"@en, "Kondisi cuaca"@id;
+  rdfs:comment "4 kondisi cuaca saat pengiriman (kolom weather_condition)."@id .
+
+fd:SatisfactionTier a owl:Class;
+  rdfs:subClassOf fd:Dimension;
+  rdfs:label "SatisfactionTier"@en, "Tingkat kepuasan"@id;
+  rdfs:comment "4 tingkat kepuasan pelanggan (kolom customer_satisfaction_tier)."@id .
+
+_:node1k9o6o3a2x1 a owl:AllDisjointClasses;
+  owl:members _:node1k9o6o3a2x2 .
+
+_:node1k9o6o3a2x2 rdf:first fd:MetroCity;
+  rdf:rest _:node1k9o6o3a2x3 .
+
+_:node1k9o6o3a2x3 rdf:first fd:CuisineCategory;
+  rdf:rest _:node1k9o6o3a2x4 .
+
+_:node1k9o6o3a2x4 rdf:first fd:OrderChannel;
+  rdf:rest _:node1k9o6o3a2x5 .
+
+_:node1k9o6o3a2x5 rdf:first fd:WeatherCondition;
+  rdf:rest _:node1k9o6o3a2x6 .
+
+_:node1k9o6o3a2x6 rdf:first fd:SatisfactionTier;
+  rdf:rest rdf:nil .
+
+fd:OnlineDeliveryApp a owl:NamedIndividual, fd:OrderChannel;
+  rdfs:label "Online Delivery App" .
+
+fd:DineInPOS a owl:NamedIndividual, fd:OrderChannel;
+  rdfs:label "Dine-In POS" .
+
+fd:TakeawayPickup a owl:NamedIndividual, fd:OrderChannel;
+  rdfs:label "Takeaway / Pickup" .
+
+fd:Clear a owl:NamedIndividual, fd:WeatherCondition;
+  rdfs:label "Clear" .
+
+fd:CloudyFog a owl:NamedIndividual, fd:WeatherCondition;
+  rdfs:label "Cloudy / Fog" .
+
+fd:Rainy a owl:NamedIndividual, fd:WeatherCondition;
+  rdfs:label "Rainy" .
+
+fd:HeavyRainStorm a owl:NamedIndividual, fd:WeatherCondition;
+  rdfs:label "Heavy Rain / Storm" .
+
+fd:city_New_York a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "New York" .
+
+fd:city_Tokyo a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Tokyo" .
+
+fd:city_Jakarta a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Jakarta" .
+
+fd:city_London a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "London" .
+
+fd:city_Singapore a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Singapore" .
+
+fd:city_Paris a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Paris" .
+
+fd:city_Sydney a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Sydney" .
+
+fd:city_Berlin a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Berlin" .
+
+fd:city_Sao_Paulo a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Sao Paulo" .
+
+fd:city_Seoul a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Seoul" .
+
+fd:city_Mumbai a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Mumbai" .
+
+fd:city_Toronto a owl:NamedIndividual, fd:MetroCity;
+  rdfs:label "Toronto" .
+
+fd:cuisine_Burgers_Fast_Food a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Burgers & Fast Food" .
+
+fd:cuisine_Japanese_Sushi a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Japanese & Sushi" .
+
+fd:cuisine_Italian_Pizza a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Italian & Pizza" .
+
+fd:cuisine_Indonesian_Asian_Street_Food a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Indonesian & Asian Street Food" .
+
+fd:cuisine_Healthy_Bowls a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Healthy & Bowls" .
+
+fd:cuisine_Indian_Curries a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Indian & Curries" .
+
+fd:cuisine_Mexican_Tacos a owl:NamedIndividual, fd:CuisineCategory;
+  rdfs:label "Mexican & Tacos" .
+
+fd:tier_Delighted_5Star a owl:NamedIndividual, fd:SatisfactionTier;
+  rdfs:label "Delighted-5Star" .
+
+fd:tier_Satisfied_4Star a owl:NamedIndividual, fd:SatisfactionTier;
+  rdfs:label "Satisfied-4Star" .
+
+fd:tier_Neutral_Tolerant_3Star a owl:NamedIndividual, fd:SatisfactionTier;
+  rdfs:label "Neutral-Tolerant-3Star" .
+
+fd:tier_Dissatisfied_ChurRisk_1to2Star a owl:NamedIndividual, fd:SatisfactionTier;
+  rdfs:label "Dissatisfied-ChurRisk-1to2Star" .
+
+_:node1k9o6o3a2x7 a owl:AllDifferent;
+  owl:distinctMembers _:node1k9o6o3a2x8 .
+
+_:node1k9o6o3a2x8 rdf:first fd:OnlineDeliveryApp;
+  rdf:rest _:node1k9o6o3a2x9 .
+
+_:node1k9o6o3a2x9 rdf:first fd:DineInPOS;
+  rdf:rest _:node1k9o6o3a2x10 .
+
+_:node1k9o6o3a2x10 rdf:first fd:TakeawayPickup;
+  rdf:rest _:node1k9o6o3a2x11 .
+
+_:node1k9o6o3a2x11 rdf:first fd:Clear;
+  rdf:rest _:node1k9o6o3a2x12 .
+
+_:node1k9o6o3a2x12 rdf:first fd:CloudyFog;
+  rdf:rest _:node1k9o6o3a2x13 .
+
+_:node1k9o6o3a2x13 rdf:first fd:Rainy;
+  rdf:rest _:node1k9o6o3a2x14 .
+
+_:node1k9o6o3a2x14 rdf:first fd:HeavyRainStorm;
+  rdf:rest _:node1k9o6o3a2x15 .
+
+_:node1k9o6o3a2x15 rdf:first fd:city_New_York;
+  rdf:rest _:node1k9o6o3a2x16 .
+
+_:node1k9o6o3a2x16 rdf:first fd:city_Tokyo;
+  rdf:rest _:node1k9o6o3a2x17 .
+
+_:node1k9o6o3a2x17 rdf:first fd:city_Jakarta;
+  rdf:rest _:node1k9o6o3a2x18 .
+
+_:node1k9o6o3a2x18 rdf:first fd:city_London;
+  rdf:rest _:node1k9o6o3a2x19 .
+
+_:node1k9o6o3a2x19 rdf:first fd:city_Singapore;
+  rdf:rest _:node1k9o6o3a2x20 .
+
+_:node1k9o6o3a2x20 rdf:first fd:city_Paris;
+  rdf:rest _:node1k9o6o3a2x21 .
+
+_:node1k9o6o3a2x21 rdf:first fd:city_Sydney;
+  rdf:rest _:node1k9o6o3a2x22 .
+
+_:node1k9o6o3a2x22 rdf:first fd:city_Berlin;
+  rdf:rest _:node1k9o6o3a2x23 .
+
+_:node1k9o6o3a2x23 rdf:first fd:city_Sao_Paulo;
+  rdf:rest _:node1k9o6o3a2x24 .
+
+_:node1k9o6o3a2x24 rdf:first fd:city_Seoul;
+  rdf:rest _:node1k9o6o3a2x25 .
+
+_:node1k9o6o3a2x25 rdf:first fd:city_Mumbai;
+  rdf:rest _:node1k9o6o3a2x26 .
+
+_:node1k9o6o3a2x26 rdf:first fd:city_Toronto;
+  rdf:rest _:node1k9o6o3a2x27 .
+
+_:node1k9o6o3a2x27 rdf:first fd:cuisine_Burgers_Fast_Food;
+  rdf:rest _:node1k9o6o3a2x28 .
+
+_:node1k9o6o3a2x28 rdf:first fd:cuisine_Japanese_Sushi;
+  rdf:rest _:node1k9o6o3a2x29 .
+
+_:node1k9o6o3a2x29 rdf:first fd:cuisine_Italian_Pizza;
+  rdf:rest _:node1k9o6o3a2x30 .
+
+_:node1k9o6o3a2x30 rdf:first fd:cuisine_Indonesian_Asian_Street_Food;
+  rdf:rest _:node1k9o6o3a2x31 .
+
+_:node1k9o6o3a2x31 rdf:first fd:cuisine_Healthy_Bowls;
+  rdf:rest _:node1k9o6o3a2x32 .
+
+_:node1k9o6o3a2x32 rdf:first fd:cuisine_Indian_Curries;
+  rdf:rest _:node1k9o6o3a2x33 .
+
+_:node1k9o6o3a2x33 rdf:first fd:cuisine_Mexican_Tacos;
+  rdf:rest _:node1k9o6o3a2x34 .
+
+_:node1k9o6o3a2x34 rdf:first fd:tier_Delighted_5Star;
+  rdf:rest _:node1k9o6o3a2x35 .
+
+_:node1k9o6o3a2x35 rdf:first fd:tier_Satisfied_4Star;
+  rdf:rest _:node1k9o6o3a2x36 .
+
+_:node1k9o6o3a2x36 rdf:first fd:tier_Neutral_Tolerant_3Star;
+  rdf:rest _:node1k9o6o3a2x37 .
+
+_:node1k9o6o3a2x37 rdf:first fd:tier_Dissatisfied_ChurRisk_1to2Star;
+  rdf:rest rdf:nil .
+
+fd:AdverseWeather a owl:Class;
+  rdfs:subClassOf fd:WeatherCondition;
+  rdfs:label "AdverseWeather"@en, "Cuaca buruk"@id;
+  rdfs:comment "Rainy atau Heavy Rain / Storm. Dipakai Rule 3."@id;
+  owl:equivalentClass _:node1k9o6o3a2x38 .
+
+_:node1k9o6o3a2x38 a owl:Class;
+  owl:oneOf _:node1k9o6o3a2x39 .
+
+_:node1k9o6o3a2x39 rdf:first fd:Rainy;
+  rdf:rest _:node1k9o6o3a2x40 .
+
+_:node1k9o6o3a2x40 rdf:first fd:HeavyRainStorm;
+  rdf:rest rdf:nil .
+
+fd:OnSiteChannel a owl:Class;
+  rdfs:subClassOf fd:OrderChannel;
+  rdfs:label "OnSiteChannel"@en, "Saluran tanpa pengiriman"@id;
+  rdfs:comment "Dine-In POS atau Takeaway / Pickup. Dipakai Rule 4."@id;
+  owl:equivalentClass _:node1k9o6o3a2x41 .
+
+_:node1k9o6o3a2x41 a owl:Class;
+  owl:oneOf _:node1k9o6o3a2x42 .
+
+_:node1k9o6o3a2x42 rdf:first fd:DineInPOS;
+  rdf:rest _:node1k9o6o3a2x43 .
+
+_:node1k9o6o3a2x43 rdf:first fd:TakeawayPickup;
+  rdf:rest rdf:nil .
+
+fd:hasCity a owl:ObjectProperty, owl:FunctionalProperty;
+  rdfs:label "hasCity";
+  rdfs:comment "Kota tempat pesanan dibuat (kolom metro_city)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range fd:MetroCity .
+
+fd:hasCuisine a owl:ObjectProperty, owl:FunctionalProperty;
+  rdfs:label "hasCuisine";
+  rdfs:comment "Kategori kuliner pesanan (kolom cuisine_category)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range fd:CuisineCategory .
+
+fd:hasChannel a owl:ObjectProperty, owl:FunctionalProperty;
+  rdfs:label "hasChannel";
+  rdfs:comment "Saluran pemesanan (kolom order_channel)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range fd:OrderChannel .
+
+fd:hasWeather a owl:ObjectProperty, owl:FunctionalProperty;
+  rdfs:label "hasWeather";
+  rdfs:comment "Kondisi cuaca saat pengiriman (kolom weather_condition)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range fd:WeatherCondition .
+
+fd:hasSatisfactionTier a owl:ObjectProperty, owl:FunctionalProperty;
+  rdfs:label "hasSatisfactionTier";
+  rdfs:comment "Tingkat kepuasan pelanggan (kolom customer_satisfaction_tier)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range fd:SatisfactionTier .
+
+fd:orderId a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "orderId";
+  rdfs:comment "Identitas pesanan (kolom order_id)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:string .
+
+fd:orderValueUsd a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "orderValueUsd";
+  rdfs:comment "Nilai pesanan dalam USD."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:discountUsd a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "discountUsd";
+  rdfs:comment "Diskon promo dalam USD."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:deliveryFeeUsd a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "deliveryFeeUsd";
+  rdfs:comment "Biaya kirim dalam USD."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:deliveryDistanceKm a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "deliveryDistanceKm";
+  rdfs:comment "Jarak kirim dalam km."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:totalFulfillmentMin a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "totalFulfillmentMin";
+  rdfs:comment "Waktu fulfillment total dalam menit."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:customerRating a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "customerRating";
+  rdfs:comment "Rating pelanggan, skala 1,0 sampai 5,0."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:restaurantNetMarginUsd a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "restaurantNetMarginUsd";
+  rdfs:comment "Margin bersih restoran dalam USD (boleh negatif)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:deliveryFeeRatio a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "deliveryFeeRatio";
+  rdfs:comment "Atribut turunan, dihitung di ETL: rasio biaya kirim (penyebut mengikuti definisi profiling)."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:deliverySpeedKmh a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "deliverySpeedKmh";
+  rdfs:comment "Atribut turunan, dihitung di ETL: jarak / (waktu antar / 60). Hanya ditulis bila jarak > 0."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:confidenceScore a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "confidenceScore";
+  rdfs:comment "Skor bawaan dataset (kolom confidence_score). Hanya pembanding, tidak dipakai aturan."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:decimal .
+
+fd:marketRationale a owl:DatatypeProperty, owl:FunctionalProperty;
+  rdfs:label "marketRationale";
+  rdfs:comment "Narasi bawaan dataset (kolom cot_market_dynamics_rationale). Hanya pembanding."@id;
+  rdfs:domain fd:Order;
+  rdfs:range xsd:string .
+
+fd:FlaggedOrder a owl:Class;
+  rdfs:subClassOf fd:Order;
+  rdfs:label "FlaggedOrder"@en, "Pesanan bermasalah"@id;
+  rdfs:comment "Kelas induk untuk pesanan yang terindikasi bermasalah."@id .
+
+fd:ChurnRiskOrder a owl:Class;
+  rdfs:subClassOf fd:FlaggedOrder;
+  rdfs:label "ChurnRiskOrder"@en, "Pesanan berisiko churn"@id .
+
+fd:ChurnRiskOrderLoose a owl:Class;
+  rdfs:subClassOf fd:Order;
+  rdfs:label "ChurnRiskOrderLoose"@en, "Pesanan berisiko churn (ambang longgar)"@id .
+
+fd:BleedingMarginOrder a owl:Class;
+  rdfs:subClassOf fd:FlaggedOrder;
+  rdfs:label "BleedingMarginOrder"@en, "Pesanan bermargin negatif"@id .
+
+fd:LogisticsBottleneckOrder a owl:Class;
+  rdfs:subClassOf fd:FlaggedOrder;
+  rdfs:label "LogisticsBottleneckOrder"@en, "Pesanan terhambat logistik"@id .
+
+fd:DataAnomalyOrder a owl:Class;
+  rdfs:subClassOf fd:FlaggedOrder;
+  rdfs:label "DataAnomalyOrder"@en, "Pesanan anomali data"@id .
+
+# Aturan SWRL
+
+@prefix fd: <http://rsbp.its.ac.id/ontology/food-delivery#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+
+<urn:swrl:var#o> a swrl:Variable .
+
+<urn:swrl:var#t> a swrl:Variable .
+
+<urn:swrl:var#r> a swrl:Variable .
+
+<urn:swrl:var#s> a swrl:Variable .
+
+<urn:swrl:var#m> a swrl:Variable .
+
+<urn:swrl:var#w> a swrl:Variable .
+
+<urn:swrl:var#d> a swrl:Variable .
+
+<urn:swrl:var#v> a swrl:Variable .
+
+<urn:swrl:var#c> a swrl:Variable .
+
+<urn:swrl:var#f> a swrl:Variable .
+
+_:node1k9o7du00x1 a swrl:Imp;
+  rdfs:label "Rule1_ChurnRisk";
+  rdfs:comment "Order(?o) ^ totalFulfillmentMin(?o, ?t) ^ swrlb:greaterThan(?t, 45) ^ deliveryFeeRatio(?o, ?r) ^ swrlb:greaterThan(?r, 0.5) ^ customerRating(?o, ?s) ^ swrlb:lessThanOrEqual(?s, 2.5) -> ChurnRiskOrder(?o)";
+  swrl:body _:node1k9o7du00x2;
+  swrl:head _:node1k9o7du00x22 .
+
+_:node1k9o7du00x2 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x3;
+  rdf:rest _:node1k9o7du00x4 .
+
+_:node1k9o7du00x3 a swrl:ClassAtom;
+  swrl:classPredicate fd:Order;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x4 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x5;
+  rdf:rest _:node1k9o7du00x6 .
+
+_:node1k9o7du00x5 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:totalFulfillmentMin;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#t> .
+
+_:node1k9o7du00x6 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x7;
+  rdf:rest _:node1k9o7du00x10 .
+
+_:node1k9o7du00x7 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x8 .
+
+_:node1k9o7du00x8 a rdf:List;
+  rdf:first <urn:swrl:var#t>;
+  rdf:rest _:node1k9o7du00x9 .
+
+_:node1k9o7du00x9 a rdf:List;
+  rdf:first "45"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x10 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x11;
+  rdf:rest _:node1k9o7du00x12 .
+
+_:node1k9o7du00x11 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:deliveryFeeRatio;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#r> .
+
+_:node1k9o7du00x12 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x13;
+  rdf:rest _:node1k9o7du00x16 .
+
+_:node1k9o7du00x13 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x14 .
+
+_:node1k9o7du00x14 a rdf:List;
+  rdf:first <urn:swrl:var#r>;
+  rdf:rest _:node1k9o7du00x15 .
+
+_:node1k9o7du00x15 a rdf:List;
+  rdf:first "0.5"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x16 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x17;
+  rdf:rest _:node1k9o7du00x18 .
+
+_:node1k9o7du00x17 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:customerRating;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#s> .
+
+_:node1k9o7du00x18 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x19;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x19 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:lessThanOrEqual;
+  swrl:arguments _:node1k9o7du00x20 .
+
+_:node1k9o7du00x20 a rdf:List;
+  rdf:first <urn:swrl:var#s>;
+  rdf:rest _:node1k9o7du00x21 .
+
+_:node1k9o7du00x21 a rdf:List;
+  rdf:first "2.5"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x22 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x23;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x23 a swrl:ClassAtom;
+  swrl:classPredicate fd:ChurnRiskOrder;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x24 a swrl:Imp;
+  rdfs:label "Rule1_ChurnRiskLoose";
+  rdfs:comment "Order(?o) ^ totalFulfillmentMin(?o, ?t) ^ swrlb:greaterThan(?t, 45) ^ deliveryFeeRatio(?o, ?r) ^ swrlb:greaterThan(?r, 0.3) ^ customerRating(?o, ?s) ^ swrlb:lessThanOrEqual(?s, 3) -> ChurnRiskOrderLoose(?o)";
+  swrl:body _:node1k9o7du00x25;
+  swrl:head _:node1k9o7du00x45 .
+
+_:node1k9o7du00x25 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x26;
+  rdf:rest _:node1k9o7du00x27 .
+
+_:node1k9o7du00x26 a swrl:ClassAtom;
+  swrl:classPredicate fd:Order;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x27 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x28;
+  rdf:rest _:node1k9o7du00x29 .
+
+_:node1k9o7du00x28 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:totalFulfillmentMin;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#t> .
+
+_:node1k9o7du00x29 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x30;
+  rdf:rest _:node1k9o7du00x33 .
+
+_:node1k9o7du00x30 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x31 .
+
+_:node1k9o7du00x31 a rdf:List;
+  rdf:first <urn:swrl:var#t>;
+  rdf:rest _:node1k9o7du00x32 .
+
+_:node1k9o7du00x32 a rdf:List;
+  rdf:first "45"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x33 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x34;
+  rdf:rest _:node1k9o7du00x35 .
+
+_:node1k9o7du00x34 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:deliveryFeeRatio;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#r> .
+
+_:node1k9o7du00x35 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x36;
+  rdf:rest _:node1k9o7du00x39 .
+
+_:node1k9o7du00x36 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x37 .
+
+_:node1k9o7du00x37 a rdf:List;
+  rdf:first <urn:swrl:var#r>;
+  rdf:rest _:node1k9o7du00x38 .
+
+_:node1k9o7du00x38 a rdf:List;
+  rdf:first "0.3"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x39 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x40;
+  rdf:rest _:node1k9o7du00x41 .
+
+_:node1k9o7du00x40 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:customerRating;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#s> .
+
+_:node1k9o7du00x41 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x42;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x42 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:lessThanOrEqual;
+  swrl:arguments _:node1k9o7du00x43 .
+
+_:node1k9o7du00x43 a rdf:List;
+  rdf:first <urn:swrl:var#s>;
+  rdf:rest _:node1k9o7du00x44 .
+
+_:node1k9o7du00x44 a rdf:List;
+  rdf:first "3"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x45 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x46;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x46 a swrl:ClassAtom;
+  swrl:classPredicate fd:ChurnRiskOrderLoose;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x47 a swrl:Imp;
+  rdfs:label "Rule2_BleedingMargin";
+  rdfs:comment "Order(?o) ^ hasChannel(?o, OnlineDeliveryApp) ^ restaurantNetMarginUsd(?o, ?m) ^ swrlb:lessThanOrEqual(?m, 0) -> BleedingMarginOrder(?o)";
+  swrl:body _:node1k9o7du00x48;
+  swrl:head _:node1k9o7du00x58 .
+
+_:node1k9o7du00x48 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x49;
+  rdf:rest _:node1k9o7du00x50 .
+
+_:node1k9o7du00x49 a swrl:ClassAtom;
+  swrl:classPredicate fd:Order;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x50 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x51;
+  rdf:rest _:node1k9o7du00x52 .
+
+_:node1k9o7du00x51 a swrl:IndividualPropertyAtom;
+  swrl:propertyPredicate fd:hasChannel;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 fd:OnlineDeliveryApp .
+
+_:node1k9o7du00x52 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x53;
+  rdf:rest _:node1k9o7du00x54 .
+
+_:node1k9o7du00x53 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:restaurantNetMarginUsd;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#m> .
+
+_:node1k9o7du00x54 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x55;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x55 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:lessThanOrEqual;
+  swrl:arguments _:node1k9o7du00x56 .
+
+_:node1k9o7du00x56 a rdf:List;
+  rdf:first <urn:swrl:var#m>;
+  rdf:rest _:node1k9o7du00x57 .
+
+_:node1k9o7du00x57 a rdf:List;
+  rdf:first "0"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x58 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x59;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x59 a swrl:ClassAtom;
+  swrl:classPredicate fd:BleedingMarginOrder;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x60 a swrl:Imp;
+  rdfs:label "Rule3_LogisticsBottleneck";
+  rdfs:comment "Order(?o) ^ hasWeather(?o, ?w) ^ AdverseWeather(?w) ^ deliveryDistanceKm(?o, ?d) ^ swrlb:greaterThan(?d, 5) ^ deliverySpeedKmh(?o, ?v) ^ swrlb:lessThan(?v, 10) -> LogisticsBottleneckOrder(?o)";
+  swrl:body _:node1k9o7du00x61;
+  swrl:head _:node1k9o7du00x79 .
+
+_:node1k9o7du00x61 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x62;
+  rdf:rest _:node1k9o7du00x63 .
+
+_:node1k9o7du00x62 a swrl:ClassAtom;
+  swrl:classPredicate fd:Order;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x63 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x64;
+  rdf:rest _:node1k9o7du00x65 .
+
+_:node1k9o7du00x64 a swrl:IndividualPropertyAtom;
+  swrl:propertyPredicate fd:hasWeather;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#w> .
+
+_:node1k9o7du00x65 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x66;
+  rdf:rest _:node1k9o7du00x67 .
+
+_:node1k9o7du00x66 a swrl:ClassAtom;
+  swrl:classPredicate fd:AdverseWeather;
+  swrl:argument1 <urn:swrl:var#w> .
+
+_:node1k9o7du00x67 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x68;
+  rdf:rest _:node1k9o7du00x69 .
+
+_:node1k9o7du00x68 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:deliveryDistanceKm;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#d> .
+
+_:node1k9o7du00x69 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x70;
+  rdf:rest _:node1k9o7du00x73 .
+
+_:node1k9o7du00x70 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x71 .
+
+_:node1k9o7du00x71 a rdf:List;
+  rdf:first <urn:swrl:var#d>;
+  rdf:rest _:node1k9o7du00x72 .
+
+_:node1k9o7du00x72 a rdf:List;
+  rdf:first "5"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x73 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x74;
+  rdf:rest _:node1k9o7du00x75 .
+
+_:node1k9o7du00x74 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:deliverySpeedKmh;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#v> .
+
+_:node1k9o7du00x75 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x76;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x76 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:lessThan;
+  swrl:arguments _:node1k9o7du00x77 .
+
+_:node1k9o7du00x77 a rdf:List;
+  rdf:first <urn:swrl:var#v>;
+  rdf:rest _:node1k9o7du00x78 .
+
+_:node1k9o7du00x78 a rdf:List;
+  rdf:first "10"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x79 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x80;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x80 a swrl:ClassAtom;
+  swrl:classPredicate fd:LogisticsBottleneckOrder;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x81 a swrl:Imp;
+  rdfs:label "Rule4a_DataAnomaly_Distance";
+  rdfs:comment "Order(?o) ^ hasChannel(?o, ?c) ^ OnSiteChannel(?c) ^ deliveryDistanceKm(?o, ?d) ^ swrlb:greaterThan(?d, 0) -> DataAnomalyOrder(?o)";
+  swrl:body _:node1k9o7du00x82;
+  swrl:head _:node1k9o7du00x94 .
+
+_:node1k9o7du00x82 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x83;
+  rdf:rest _:node1k9o7du00x84 .
+
+_:node1k9o7du00x83 a swrl:ClassAtom;
+  swrl:classPredicate fd:Order;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x84 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x85;
+  rdf:rest _:node1k9o7du00x86 .
+
+_:node1k9o7du00x85 a swrl:IndividualPropertyAtom;
+  swrl:propertyPredicate fd:hasChannel;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#c> .
+
+_:node1k9o7du00x86 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x87;
+  rdf:rest _:node1k9o7du00x88 .
+
+_:node1k9o7du00x87 a swrl:ClassAtom;
+  swrl:classPredicate fd:OnSiteChannel;
+  swrl:argument1 <urn:swrl:var#c> .
+
+_:node1k9o7du00x88 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x89;
+  rdf:rest _:node1k9o7du00x90 .
+
+_:node1k9o7du00x89 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:deliveryDistanceKm;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#d> .
+
+_:node1k9o7du00x90 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x91;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x91 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x92 .
+
+_:node1k9o7du00x92 a rdf:List;
+  rdf:first <urn:swrl:var#d>;
+  rdf:rest _:node1k9o7du00x93 .
+
+_:node1k9o7du00x93 a rdf:List;
+  rdf:first "0"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x94 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x95;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x95 a swrl:ClassAtom;
+  swrl:classPredicate fd:DataAnomalyOrder;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x96 a swrl:Imp;
+  rdfs:label "Rule4b_DataAnomaly_Fee";
+  rdfs:comment "Order(?o) ^ hasChannel(?o, ?c) ^ OnSiteChannel(?c) ^ deliveryFeeUsd(?o, ?f) ^ swrlb:greaterThan(?f, 0) -> DataAnomalyOrder(?o)";
+  swrl:body _:node1k9o7du00x97;
+  swrl:head _:node1k9o7du00x109 .
+
+_:node1k9o7du00x97 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x98;
+  rdf:rest _:node1k9o7du00x99 .
+
+_:node1k9o7du00x98 a swrl:ClassAtom;
+  swrl:classPredicate fd:Order;
+  swrl:argument1 <urn:swrl:var#o> .
+
+_:node1k9o7du00x99 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x100;
+  rdf:rest _:node1k9o7du00x101 .
+
+_:node1k9o7du00x100 a swrl:IndividualPropertyAtom;
+  swrl:propertyPredicate fd:hasChannel;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#c> .
+
+_:node1k9o7du00x101 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x102;
+  rdf:rest _:node1k9o7du00x103 .
+
+_:node1k9o7du00x102 a swrl:ClassAtom;
+  swrl:classPredicate fd:OnSiteChannel;
+  swrl:argument1 <urn:swrl:var#c> .
+
+_:node1k9o7du00x103 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x104;
+  rdf:rest _:node1k9o7du00x105 .
+
+_:node1k9o7du00x104 a swrl:DatavaluedPropertyAtom;
+  swrl:propertyPredicate fd:deliveryFeeUsd;
+  swrl:argument1 <urn:swrl:var#o>;
+  swrl:argument2 <urn:swrl:var#f> .
+
+_:node1k9o7du00x105 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x106;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x106 a swrl:BuiltinAtom;
+  swrl:builtin swrlb:greaterThan;
+  swrl:arguments _:node1k9o7du00x107 .
+
+_:node1k9o7du00x107 a rdf:List;
+  rdf:first <urn:swrl:var#f>;
+  rdf:rest _:node1k9o7du00x108 .
+
+_:node1k9o7du00x108 a rdf:List;
+  rdf:first "0"^^xsd:decimal;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x109 a swrl:AtomList;
+  rdf:first _:node1k9o7du00x110;
+  rdf:rest rdf:nil .
+
+_:node1k9o7du00x110 a swrl:ClassAtom;
+  swrl:classPredicate fd:DataAnomalyOrder;
+  swrl:argument1 <urn:swrl:var#o> .
