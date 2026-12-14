@@ -1,0 +1,140 @@
+// Q1: Hitung jumlah pesanan unik per kelas
+PREFIX fd: <http://rsbp.its.ac.id/ontology/food-delivery#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?kelas (COUNT(DISTINCT ?order) AS ?jumlah)
+WHERE {
+  ?kelas rdf:type owl:Class .
+  FILTER (
+    ?kelas = fd:ChurnRiskOrder ||
+    ?kelas = fd:ChurnRiskOrderLoose ||
+    ?kelas = fd:BleedingMarginOrder ||
+    ?kelas = fd:LogisticsBottleneckOrder ||
+    ?kelas = fd:DataAnomalyOrder ||
+    ?kelas = fd:FlaggedOrder
+  )
+  OPTIONAL { ?order rdf:type ?kelas . }
+}
+GROUP BY ?kelas
+ORDER BY DESC(?jumlah)
+
+// Q2. Bandingkan risiko churn ketat antarkota
+PREFIX fd: <http://rsbp.its.ac.id/ontology/food-delivery#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?kota
+       (COUNT(DISTINCT ?order) AS ?totalPesanan)
+       (COUNT(DISTINCT ?risiko) AS ?jumlahChurn)
+WHERE {
+  {
+    ?order rdf:type fd:Order .
+    ?order fd:hasCity ?city .
+    ?city rdfs:label ?kotaRaw .
+    BIND(STR(?kotaRaw) AS ?kota)
+  }
+  UNION
+  {
+    ?risiko rdf:type fd:ChurnRiskOrder .
+    ?risiko fd:hasCity ?city .
+    ?city rdfs:label ?kotaRaw .
+    BIND(STR(?kotaRaw) AS ?kota)
+  }
+}
+GROUP BY ?kota
+ORDER BY ?kota
+
+// Q3. Bandingkan kasus margin nonpositif dengan dan tanpa diskon
+PREFIX fd: <http://rsbp.its.ac.id/ontology/food-delivery#>
+
+SELECT ?kelompokDiskon
+       (COUNT(DISTINCT ?order) AS ?jumlah)
+       (AVG(?margin) AS ?rataRataMarginUsd)
+WHERE {
+  ?order a fd:BleedingMarginOrder ;
+         fd:discountUsd ?diskon ;
+         fd:restaurantNetMarginUsd ?margin .
+
+  BIND(IF(?diskon > 0, "Dengan diskon", "Tanpa diskon") AS ?kelompokDiskon)
+}
+GROUP BY ?kelompokDiskon
+ORDER BY DESC(?jumlah)
+
+// Q4. Bandingkan tingkat hambatan logistik berdasarkan cuaca
+PREFIX fd: <http://rsbp.its.ac.id/ontology/food-delivery#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?cuaca
+       (COUNT(DISTINCT ?order) AS ?totalPesanan)
+       (COUNT(DISTINCT ?terhambat) AS ?jumlahTerhambat)
+WHERE {
+  {
+    ?order rdf:type fd:Order .
+    ?order fd:hasWeather ?weather .
+    ?order fd:deliveryDistanceKm ?jarak .
+    ?order fd:deliverySpeedKmh ?laju .
+    ?weather rdfs:label ?cuacaRaw .
+    BIND(STR(?cuacaRaw) AS ?cuaca)
+
+    FILTER (?weather = fd:Rainy || ?weather = fd:HeavyRainStorm)
+    FILTER (?jarak > 5)
+  }
+  UNION
+  {
+    ?terhambat rdf:type fd:LogisticsBottleneckOrder .
+    ?terhambat fd:hasWeather ?weather .
+    ?terhambat fd:deliveryDistanceKm ?jarak .
+    ?terhambat fd:deliverySpeedKmh ?laju .
+    ?weather rdfs:label ?cuacaRaw .
+    BIND(STR(?cuacaRaw) AS ?cuaca)
+
+    FILTER (?weather = fd:Rainy || ?weather = fd:HeavyRainStorm)
+    FILTER (?jarak > 5)
+  }
+}
+GROUP BY ?cuaca
+ORDER BY ?cuaca
+
+// Q5. Kelompokkan anomali on-site berdasarkan pemicunya
+PREFIX fd: <http://rsbp.its.ac.id/ontology/food-delivery#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?pemicu (COUNT(DISTINCT ?order) AS ?jumlah)
+WHERE {
+  {
+    ?order rdf:type fd:DataAnomalyOrder .
+    ?order fd:hasChannel ?kanal .
+    ?order fd:deliveryDistanceKm ?jarak .
+    ?order fd:deliveryFeeUsd ?ongkir .
+
+    FILTER (?kanal = fd:DineInPOS || ?kanal = fd:TakeawayPickup)
+    FILTER (?jarak > 0 && ?ongkir > 0)
+    BIND(STR("Jarak dan ongkir") AS ?pemicu)
+  }
+  UNION
+  {
+    ?order rdf:type fd:DataAnomalyOrder .
+    ?order fd:hasChannel ?kanal .
+    ?order fd:deliveryDistanceKm ?jarak .
+    ?order fd:deliveryFeeUsd ?ongkir .
+
+    FILTER (?kanal = fd:DineInPOS || ?kanal = fd:TakeawayPickup)
+    FILTER (?jarak > 0 && ?ongkir <= 0)
+    BIND(STR("Jarak saja") AS ?pemicu)
+  }
+  UNION
+  {
+    ?order rdf:type fd:DataAnomalyOrder .
+    ?order fd:hasChannel ?kanal .
+    ?order fd:deliveryDistanceKm ?jarak .
+    ?order fd:deliveryFeeUsd ?ongkir .
+
+    FILTER (?kanal = fd:DineInPOS || ?kanal = fd:TakeawayPickup)
+    FILTER (?jarak <= 0 && ?ongkir > 0)
+    BIND(STR("Ongkir saja") AS ?pemicu)
+  }
+}
+GROUP BY ?pemicu
+ORDER BY ?pemicu
